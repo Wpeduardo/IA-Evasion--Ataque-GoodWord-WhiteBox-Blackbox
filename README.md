@@ -53,15 +53,6 @@ El enfoque black-box inicial solo evadía 3 de las 10 reseñas. Estos cambios pe
 
 Las palabras más efectivas no fueron elogios, sino nombres propios como `matthau` o `lupino`. El modelo aprende correlaciones de sus datos de entrenamiento, no el significado de las palabras.
 
-## Mitigaciones
-
-- No exponer probabilidades exactas: devolver solo la etiqueta o valores redondeados.
-- Limitar la frecuencia de consultas y detectar secuencias de textos casi idénticos.
-- Excluir los nombres propios del vocabulario para reducir correlaciones espurias.
-- Incluir ejemplos adversariales en el entrenamiento.
-- Usar modelos que consideren el contexto y detectar palabras agregadas sin relación con el texto.
-
-
 ## Dataset
 
 El enfoque black-box utiliza el [IMDB Dataset of 50K Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews), disponible en Kaggle, para identificar las palabras más características de las reseñas positivas frente a las negativas. Las columnas utilizadas son `review` y `sentiment` (`positive` o `negative`).
