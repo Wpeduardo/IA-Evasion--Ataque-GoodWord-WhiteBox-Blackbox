@@ -65,13 +65,3 @@ El archivo no se incluye en este repositorio. Debe descargarse desde Kaggle y gu
 2. Reemplazar la URL por la dirección de una instancia de laboratorio propia.
 3. Descargar el dataset e indicar la ruta de `dataset.csv`.
 4. Ejecutar las celdas en orden.
-
-> **Advertencia:** los archivos `.pkl` pueden ejecutar código al cargarse. Solo deben abrirse si provienen de una fuente confiable.
-
-## Uso responsable
-
-Este repositorio tiene fines educativos. Las técnicas deben aplicarse únicamente en sistemas propios o con autorización expresa.
-
-## Autor
-
-Eduardo Ramirez · [GitHub](https://github.com/Wpeduardo) · [Sitio web](https://wpeduardo.github.io/)
