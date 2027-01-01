@@ -30,7 +30,7 @@ Luego se agregan las de mayor puntaje, en cantidades crecientes, hasta que cambi
 Solo se dispone de las probabilidades que devuelve el modelo, con un presupuesto de 1,000 consultas para la búsqueda de palabras.
 
 1. **Preprocesamiento:** se limpian 1,000 reseñas positivas y 1,000 negativas del dataset público [IMDB Dataset of 50K Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews). Se eliminan etiquetas HTML, signos y stop words, conservando las negaciones.
-2. **Selección de candidatas:** se eligen las 170 palabras más características de las reseñas positivas, según la razón entre sus frecuencias en ambas clases. Se complementan con 20 palabras seleccionadas manualmente.
+2. **Selección de candidatas:** se eligen las 170 palabras más características de las reseñas positivas, según la razón entre sus frecuencias en ambas clases. Se complementan con 20 palabras elegidas según el conocimiento del dominio, es decir, términos que suelen aparecer en reseñas positivas de películas (p. ej., superb, flawless o captivating).
 
    ```
    razon(palabra) = (apariciones en positivas + 1) / (apariciones en negativas + 1)
