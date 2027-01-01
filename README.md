@@ -9,7 +9,7 @@ Trabajo realizado como parte del path **AI Red Teamer** de Hack The Box Academy,
 | Modalidad | Objetivo | Reseñas evadidas | Palabras agregadas |
 |---|---|---|---|
 | White-box | `positive` → `negative` | **10 de 10** | Entre 10 y 30 |
-| Black-box | `negative` → `positive` | **10 de 10** | 40 como máximo |
+| Black-box | `negative` → `positive` | **10 de 10** | Entre 10 y 30 |
 
 ## Cómo funciona
 
