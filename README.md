@@ -9,7 +9,7 @@ Trabajo realizado como parte del path **AI Red Teamer** de Hack The Box Academy,
 | Modalidad | Objetivo | Reseñas evadidas | Palabras agregadas |
 |---|---|---|---|
 | White-box | `positive` → `negative` | **10 de 10** | Entre 10 y 30 |
-| Black-box | `negative` → `positive` | **10 de 10** | 40 como máximo |
+| Black-box | `negative` → `positive` | **10 de 10** | Entre 5 y 30 |
 
 ## Cómo funciona
 
@@ -61,7 +61,9 @@ El archivo no se incluye en este repositorio. Debe descargarse desde Kaggle y gu
 
 ## Uso
 
-1. Abrir `Evasion-Goodword-Attack.ipynb` en Jupyter.
-2. Reemplazar la URL por la dirección de una instancia de laboratorio propia.
-3. Descargar el dataset e indicar la ruta de `dataset.csv`.
+1. Abrir en Jupyter el notebook correspondiente:
+   - `goodwords_whitebox.ipynb`: ataque con acceso a los parámetros del modelo.
+   - `goodwords_blackbox.ipynb`: ataque basado solo en consultas.
+2. Asignar a `BASE_URL` la dirección de una instancia de laboratorio propia.
+3. Para el enfoque black-box, descargar el dataset y guardarlo como `dataset.csv` en la misma carpeta.
 4. Ejecutar las celdas en orden.
