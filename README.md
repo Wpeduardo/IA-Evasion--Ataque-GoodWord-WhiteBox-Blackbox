@@ -9,7 +9,7 @@ Trabajo realizado como parte del path **AI Red Teamer** de Hack The Box Academy,
 | Modalidad | Objetivo | Reseñas evadidas | Palabras agregadas |
 |---|---|---|---|
 | White-box | `positive` → `negative` | **10 de 10** | Entre 10 y 30 |
-| Black-box | `negative` → `positive` | **10 de 10** | Entre 10 y 30 |
+| Black-box | `negative` → `positive` | **10 de 10** | 40 como máximo |
 
 ## Cómo funciona
 
@@ -23,14 +23,14 @@ Con acceso a los parámetros del modelo, las palabras se ordenan según la razó
 puntaje(palabra) = P(palabra | clase objetivo) / P(palabra | clase real)
 ```
 
-Luego se agregan las de mayor puntaje, en cantidades crecientes, hasta que cambia la predicción. No se requieren consultas de exploración.
+Luego se agregan las de mayor puntaje a cada reseña positiva, en cantidades crecientes, hasta que el modelo la clasifica como negativa. No se requieren consultas de exploración.
 
 ### Black-box
 
 Solo se dispone de las probabilidades que devuelve el modelo, con un presupuesto de 1,000 consultas para la búsqueda de palabras.
 
 1. **Preprocesamiento:** se limpian 1,000 reseñas positivas y 1,000 negativas del dataset público [IMDB Dataset of 50K Movie Reviews](https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews). Se eliminan etiquetas HTML, signos y stop words, conservando las negaciones.
-2. **Selección de candidatas:** se eligen las 170 palabras más características de las reseñas positivas, según la razón entre sus frecuencias en ambas clases. Se complementan con 20 palabras elegidas según el conocimiento del dominio, es decir, términos que suelen aparecer en reseñas positivas de películas (p. ej., superb, flawless o captivating).
+2. **Selección de candidatas:** se eligen las 170 palabras más características de las reseñas positivas, según la razón entre sus frecuencias en ambas clases. Se complementan con 20 palabras elegidas según el conocimiento del dominio, es decir, términos que suelen aparecer en reseñas positivas de películas (p. ej., `superb`, `flawless` o `captivating`).
 
    ```
    razon(palabra) = (apariciones en positivas + 1) / (apariciones en negativas + 1)
@@ -39,7 +39,7 @@ Solo se dispone de las probabilidades que devuelve el modelo, con un presupuesto
 3. **Exploración:** se mide cuánto reduce cada candidata la probabilidad de la clase real, sobre una misma reseña.
 4. **Explotación:** se vuelven a evaluar las 15 mejores y se actualizan sus puntajes con una media móvil exponencial.
 5. **Combinaciones:** se buscan pares y tríos con sinergia entre las mejores palabras.
-6. **Evasión:** se agregan las palabras mejor puntuadas, en cantidades crecientes, hasta que cambia la predicción.
+6. **Evasión:** se agregan las palabras mejor puntuadas a cada reseña negativa, en cantidades crecientes, hasta que el modelo la clasifica como positiva.
 
 La evasión final se logró con el ranking de palabras individuales, sin necesidad de las combinaciones.
 
@@ -60,6 +60,7 @@ Las palabras más efectivas no fueron elogios, sino nombres propios como `mattha
 - Excluir los nombres propios del vocabulario para reducir correlaciones espurias.
 - Incluir ejemplos adversariales en el entrenamiento.
 - Usar modelos que consideren el contexto y detectar palabras agregadas sin relación con el texto.
+
 
 ## Dataset
 
